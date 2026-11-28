@@ -19,7 +19,7 @@ The QA lead (a person) owns the rules and the decisions.
 - Expected values come from `docs/features/`, never from what the app shows today.
 
 ## Running tests
-- `npx playwright test` (all) or `npx playwright test tests/<file>.spec.ts`
+- `npx playwright test tests/<file>.spec.ts` (`tests/seed.spec.ts` is only for the Playwright planner)
 - On failure: `npx playwright show-trace test-results/<folder>/trace.zip`
 - Before you finish: `npm run typecheck`
 

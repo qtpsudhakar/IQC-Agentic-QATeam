@@ -5,10 +5,10 @@
   "description": "Indian QA Club sample: AI-native test architecture and a virtual QA team on one coupon checkout.",
   "scripts": {
     "start": "node app/server.js",
-    "test": "playwright test",
-    "test:coupon": "playwright test tests/checkout-coupon.spec.ts",
+    "test": "playwright test tests/checkout-coupon.spec.ts",
     "report": "playwright show-report",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:all": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
