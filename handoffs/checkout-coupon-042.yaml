@@ -1,0 +1,40 @@
+# The QA lead's contracts for the coupon checkout story, one per agent.
+
+design:
+  task_id: checkout-coupon-042
+  owner: test-designer
+  objective: Plan tests for coupons at checkout
+  inputs: [docs/features/coupons.md, docs/glossary.md]
+  allowed_tools: [Read, Grep, Glob, Write]
+  expected_artifacts: [specs/checkout-coupon.md]
+  acceptance_criteria:
+    - every rule in docs/features/coupons.md has a scenario
+    - expected values copied from the docs, not from the app
+  max_attempts: 1
+  requires_human_approval_for: [the plan itself]
+
+execution:
+  task_id: checkout-coupon-042
+  owner: test-executor
+  objective: Run the approved coupon tests and record evidence
+  inputs: [specs/checkout-coupon.md, tests/checkout-coupon.spec.ts]
+  allowed_tools: [Read, Bash, Write]
+  expected_artifacts: [results/run-checkout-coupon-042.md, trace for each failure]
+  acceptance_criteria:
+    - every test ran
+    - each failure has expected, received and trace path
+  max_attempts: 2
+  requires_human_approval_for: [expected_result_change, skipping_a_test]
+
+triage:
+  task_id: checkout-coupon-042
+  owner: defect-triage
+  objective: Classify each failure and draft bug reports
+  inputs: [results/run-checkout-coupon-042.md, docs/features/coupons.md]
+  allowed_tools: [Read, Bash, Write]
+  expected_artifacts: [bugs/draft-<short-name>.md for each product defect]
+  acceptance_criteria:
+    - each failure classified with evidence
+    - no test or app file changed
+  max_attempts: 1
+  requires_human_approval_for: [filing_a_bug, severity]

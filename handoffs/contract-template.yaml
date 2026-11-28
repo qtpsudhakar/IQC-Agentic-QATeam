@@ -1,0 +1,17 @@
+# Handoff contract: what the QA lead gives an agent.
+# Illustrative format used in this repository, not an industry standard.
+task_id: <feature>-<number>
+owner: <test-designer | test-executor | defect-triage>
+objective: <one sentence>
+inputs:
+  - <file the agent must read>
+allowed_tools: [<Read, Write, Bash ...>]
+expected_artifacts:
+  - <file the agent must produce>
+acceptance_criteria:
+  - <how the lead will know it is done>
+max_attempts: 2
+requires_human_approval_for:
+  - expected_result_change
+  - skipping_a_test
+  - filing_a_bug
