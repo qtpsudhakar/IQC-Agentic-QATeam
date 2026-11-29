@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Claude Code PreToolUse hook: blocks edits to tests/ that break the Never rules in AGENTS.md.
 // Reads the tool call as JSON on stdin. Exit code 2 blocks the call; the message goes back to the agent.
-// Idea credit: Ivan Davidov's agentic-playwright (Constitution enforcement hook). See CREDITS.md.
+// Blocked attempts are written to results/heal-log.jsonl.
 import { readFileSync } from 'node:fs';
+import { checkTestChange, isTestFile } from '../../scripts/test-rules.mjs';
+import { logHeal } from '../../scripts/heal-log.mjs';
 
 let input;
 try {
@@ -13,10 +15,9 @@ try {
 
 const tool = input.tool_name;
 const ti = input.tool_input || {};
-const file = String(ti.file_path || '').replace(/\\/g, '/');
-if (!/\/tests\/.+\.ts$/.test(file) && !/^tests\/.+\.ts$/.test(file)) process.exit(0);
+const file = String(ti.file_path || '');
+if (!isTestFile(file)) process.exit(0);
 
-// Collect the text being removed and the text being written.
 let before = '';
 let after = '';
 if (tool === 'Write') {
@@ -31,22 +32,11 @@ if (tool === 'Write') {
   process.exit(0);
 }
 
-const problems = [];
-const added = (re) => (after.match(re) || []).length > (before.match(re) || []).length;
-
-if (added(/waitForTimeout\s*\(/g)) problems.push('a hard wait (waitForTimeout). Use a web-first assertion instead.');
-if (added(/locator\(\s*['"`](\/\/|xpath=)/g)) problems.push('an XPath locator. Use getByRole, getByLabel or getByTestId.');
-if (added(/test\.(skip|fixme)\s*\(/g)) problems.push('test.skip or test.fixme. Skipping a test needs the QA lead\'s approval.');
-
-// Every expect(...) line in the old text must still be present, unchanged, in the new text.
-const expects = (t) => t.split('\n').map((l) => l.trim()).filter((l) => l.includes('expect('));
-const kept = new Set(expects(after));
-const changed = expects(before).filter((l) => !kept.has(l));
-if (changed.length) problems.push(`a changed or removed assertion: "${changed[0]}". Assertions and expected values are owned by the QA lead.`);
-
+const problems = checkTestChange(before, after);
 if (problems.length) {
+  logHeal({ outcome: 'blocked', tool, file, reasons: problems });
   console.error(
-    `Blocked by .claude/hooks/guard-tests.mjs (AGENTS.md, "Never"): this edit to ${file} adds ${problems.join(' Also: ')}\n` +
+    `Blocked by .claude/hooks/guard-tests.mjs (AGENTS.md, "Never"): this edit to ${file} ${problems.join(' It also ')}\n` +
     'If the app is wrong, leave the test as it is and use the write-bug-report skill.'
   );
   process.exit(2);

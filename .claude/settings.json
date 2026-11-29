@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(npm test)",
+      "Bash(npm run test:all)",
       "Bash(npm run typecheck)",
+      "Bash(npm run coverage)",
+      "Bash(npm run gate:plan:*)",
+      "Bash(npm run heals)",
       "Bash(npx playwright test:*)",
       "Bash(npx playwright show-trace:*)",
       "Bash(npx playwright show-report:*)",
@@ -16,6 +20,20 @@
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
           { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-tests.mjs\"" }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/gate-approval.mjs\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-test-edit.mjs\"" }
         ]
       }
     ]

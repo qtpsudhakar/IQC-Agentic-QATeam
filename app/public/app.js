@@ -1,7 +1,7 @@
 // IQC Shop checkout logic.
 // Business rules live in docs/features/coupons.md.
 
-const PRICES = { 'Laptop bag': 1000, 'Wireless mouse': 500 };
+const PRICES = { 'Laptop bag': 1000, 'Wireless mouse': 500, 'USB cable': 200 };
 
 const COUPONS = {
   SAVE10:    { type: 'percent', value: 10, minSubtotal: 500, expired: false },
