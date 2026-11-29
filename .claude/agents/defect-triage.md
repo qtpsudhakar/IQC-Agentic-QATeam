@@ -14,6 +14,8 @@ Steps:
 3. For a product defect, follow the `write-bug-report` skill and save
    `bugs/draft-<short-name>.md`.
 4. For a test defect, describe the fix needed; do not make it.
+5. Flaky (passes on the re-run): report it as flaky, with both results.
 
 Hand over by finishing with one line:
-`HANDOFF → QA lead: <n> bug draft(s) in bugs/, <m> test defect(s) described. Decision needed.`
+- bug drafts written: `HANDOFF → bug-judge: <n> bug draft(s) in bugs/ to verify.`
+- no bug drafts: `HANDOFF → QA lead: <m> test defect(s), <f> flaky. Decision needed.`

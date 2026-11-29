@@ -38,3 +38,16 @@ triage:
     - no test or app file changed
   max_attempts: 1
   requires_human_approval_for: [filing_a_bug, severity]
+
+judge:
+  task_id: checkout-coupon-042
+  owner: bug-judge
+  objective: Try to disprove each bug draft before the lead sees it
+  inputs: [bugs/draft-*.md, docs/features/coupons.md]
+  allowed_tools: [Read, Bash, Write]
+  expected_artifacts: [a "Bug judge verdict" section in each draft]
+  acceptance_criteria:
+    - each draft has a verdict with the rule quoted
+    - reproduced twice, or marked UNVERIFIED
+  max_attempts: 1
+  requires_human_approval_for: [filing_a_bug, severity]

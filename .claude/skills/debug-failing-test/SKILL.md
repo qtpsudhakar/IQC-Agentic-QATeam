@@ -5,8 +5,15 @@ description: Use when a Playwright test fails, to decide whether it is a product
 
 # Debug a failing test
 
+Evidence first, opinions second. Settle what the evidence settles before you
+reason about causes. (Idea credit: DanielRazal/qa-agent-team. See CREDITS.md.)
+
 1. Re-run only the failing test:
    `npx playwright test tests/<file>.spec.ts -g "<test name>"`
+   - **Passes on the re-run?** It is **flaky**. Stop here and report it as flaky,
+     with both results. Do not change anything.
+   - **Error says a locator matched 0 elements?** It is probably **locator
+     drift** (a test defect). Confirm on the live page before fixing.
 2. Open the trace: `npx playwright show-trace test-results/<folder>/trace.zip`.
    Note the failing step, the expected value and the received value.
 3. Look up the expected value in `docs/features/`. Do the arithmetic yourself.

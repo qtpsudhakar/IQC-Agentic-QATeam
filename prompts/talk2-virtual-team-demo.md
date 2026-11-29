@@ -17,7 +17,12 @@ Expected: 3 passed, 1 failed (SAVE10). Handoff goes to defect-triage.
 ## 3. Triage (defect-triage)
 > Use the defect-triage agent with the `triage` contract in handoffs/checkout-coupon-042.yaml.
 
-Lead checkpoint: open `bugs/draft-*.md`. Decide severity. File it, or not.
+## 4. Judge (bug-judge)
+> Use the bug-judge agent with the `judge` contract in handoffs/checkout-coupon-042.yaml.
 
-## 4. The lead's question to the room
+Expected: Verdict CONFIRMED, rule 2 quoted, reproduced 2 of 2.
+
+Lead checkpoint: open `bugs/draft-*.md` with the verdict. Decide severity. File it, or not.
+
+## 5. The lead's question to the room
 > Which file would you read first?
