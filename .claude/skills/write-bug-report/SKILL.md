@@ -7,7 +7,7 @@ description: Use when a failure is classified as a product defect, to draft an e
 
 Save the draft to `bugs/draft-<short-name>.md` with these sections:
 
-1. **Title**: what is wrong, in one line (e.g. "SAVE10 discount applied twice").
+1. **Title**: what is wrong, in one line (e.g. "Expired coupon accepted on the cart page").
 2. **Rule broken**: quote the rule number and line from `docs/features/`.
 3. **Steps to reproduce**: numbered, starting from http://localhost:3000.
 4. **Expected / Actual**: with the exact values (subtotal, discount, total).
