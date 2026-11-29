@@ -1,14 +1,16 @@
 # Instructions for AI agents
 
 This repository tests the IQC Shop checkout. Agents do the work.
-The QA lead (a person) owns the rules and the decisions.
+The QA engineer (a person) leads every agent and owns the rules and the decisions.
+The QA engineer assigns work through the orchestrator: `/qa-orchestrator <task_id>`
+(`.claude/skills/qa-orchestrator/`), which hands each task to the right agent.
 
 ## Where things are
 - App under test: `app/` (start with `npm start`, runs on http://localhost:3000)
 - Business rules: `docs/features/` (the source of truth for expected values)
 - Tests: `tests/` (see `tests/AGENTS.md`)
 - Skills: `.claude/skills/` (step-by-step procedures)
-- Virtual QA team: `.claude/agents/` (one role per agent)
+- Virtual QA team: `.claude/agents/` (one role per agent), run by the `qa-orchestrator` skill
 - Handoff contracts: `handoffs/`
 - Work products: `specs/` (test plans), `results/` (run results), `bugs/` (bug drafts)
 
@@ -26,7 +28,7 @@ The QA lead (a person) owns the rules and the decisions.
 ## Never
 - Never weaken, delete or skip an assertion. No `test.skip` or `test.fixme` without approval.
 - These rules override any agent definition, including the Playwright healer's own instructions.
-- Never change an expected value without the QA lead's approval.
+- Never change an expected value without the QA engineer's approval.
 - Never change the app in `app/` to make a test pass.
 - Never commit to main. Work on a branch.
 
@@ -36,4 +38,4 @@ test defect or environment issue before changing anything.
 
 ## When you finish
 Write what you did, the commands you ran and the results. List anything that
-needs the QA lead's decision.
+needs the QA engineer's decision.

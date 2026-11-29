@@ -13,13 +13,13 @@ export function checkTestChange(before, after) {
 
   if (added(/waitForTimeout\s*\(/g)) problems.push('adds a hard wait (waitForTimeout). Use a web-first assertion instead.');
   if (added(/locator\(\s*['"`](\/\/|xpath=)/g)) problems.push('adds an XPath locator. Use getByRole, getByLabel or getByTestId.');
-  if (added(/test\.(skip|fixme)\s*\(/g)) problems.push("adds test.skip or test.fixme. Skipping a test needs the QA lead's approval.");
+  if (added(/test\.(skip|fixme)\s*\(/g)) problems.push("adds test.skip or test.fixme. Skipping a test needs the QA engineer's approval.");
 
   // Every expect(...) line in the old text must still be there, unchanged.
   const expects = (t) => t.split('\n').map((l) => l.trim()).filter((l) => l.includes('expect('));
   const kept = new Set(expects(after));
   const changed = expects(before).filter((l) => !kept.has(l));
-  if (changed.length) problems.push(`changes or removes an assertion: "${changed[0]}". Assertions and expected values are owned by the QA lead.`);
+  if (changed.length) problems.push(`changes or removes an assertion: "${changed[0]}". Assertions and expected values are owned by the QA engineer.`);
 
   return problems;
 }

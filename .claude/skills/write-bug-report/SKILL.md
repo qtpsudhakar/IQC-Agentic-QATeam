@@ -1,6 +1,6 @@
 ---
 name: write-bug-report
-description: Use when a failure is classified as a product defect, to draft an evidence-backed bug report for the QA lead to review before it is filed.
+description: Use when a failure is classified as a product defect, to draft an evidence-backed bug report for the QA engineer to review before it is filed.
 ---
 
 # Write a bug report
@@ -13,7 +13,7 @@ Save the draft to `bugs/draft-<short-name>.md` with these sections:
 4. **Expected / Actual**: with the exact values (subtotal, discount, total).
 5. **Evidence**: failing test name, trace path, screenshot path.
 6. **Likely cause** (optional): file and function, marked as a hypothesis.
-7. **Severity suggestion**: with one line of reasoning. The QA lead decides.
-8. **Status: draft, waiting for the QA lead.**
+7. **Severity suggestion**: with one line of reasoning. The QA engineer decides.
+8. **Status: draft, waiting for the QA engineer.**
 
 Never file the bug yourself. Never change the test to match the app.

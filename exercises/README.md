@@ -8,12 +8,14 @@ For the architecture exercises (the rules holding, the healer, writing skills), 
 
 ## 1. Run the virtual QA team (20 minutes)
 
-**Idea:** agents do the work, the lead decides.
+**Idea:** agents do the work, the QA engineer leads and decides.
 
-Follow `prompts/talk2-virtual-team-demo.md` from start to finish: designer, your approval,
-executor, triage, bug judge, your decision.
+In Claude Code, run `/qa-orchestrator checkout-coupon-042`. Approve the plan when it stops,
+let it continue, then decide on the bug when it stops again.
 
-**Done when** you have approved a plan, read the run results and decided on the bug.
+**Done when** you have approved a plan, read `results/orchestration-checkout-coupon-042.md`
+and decided on the bug. Then do it once more the long way (`prompts/talk2-virtual-team-demo.md`),
+assigning each agent yourself, and note what the orchestrator saved you.
 
 ## 2. Try to skip the approval (5 minutes)
 

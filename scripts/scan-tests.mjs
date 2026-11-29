@@ -21,7 +21,7 @@ for (const f of staged) {
 }
 if (failed) {
   console.error('\nCommit blocked by scripts/scan-tests.mjs (AGENTS.md, "Never").');
-  console.error('If the QA lead approved this change, commit with: git commit --no-verify, and say so in the message.');
+  console.error('If the QA engineer approved this change, commit with: git commit --no-verify, and say so in the message.');
   process.exit(1);
 }
 console.log(`scan-tests: ${staged.length} test file(s) checked, no rule broken.`);

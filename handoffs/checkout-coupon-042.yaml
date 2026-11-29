@@ -1,4 +1,4 @@
-# The QA lead's contracts for the coupon checkout story, one per agent.
+# The QA engineer's contracts for the coupon checkout story, one per agent.
 
 design:
   task_id: checkout-coupon-042
