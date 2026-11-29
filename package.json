@@ -6,13 +6,21 @@
   "scripts": {
     "start": "node app/server.js",
     "test": "playwright test tests/checkout-coupon.spec.ts",
+    "test:all": "playwright test tests/checkout-coupon.spec.ts tests/checkout-coupon-rules.spec.ts",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
-    "test:all": "playwright test"
+    "coverage": "node scripts/coverage.mjs",
+    "gate:plan": "node scripts/gate-plan.mjs",
+    "heals": "node scripts/heal-log.mjs",
+    "scan": "node scripts/scan-tests.mjs",
+    "demo:reset": "node scripts/demo-reset.mjs",
+    "save-backup": "node scripts/save-backup.mjs",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0"
-  }
+  },
+  "license": "MIT"
 }

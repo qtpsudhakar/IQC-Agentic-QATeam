@@ -10,6 +10,7 @@ If the app and this document disagree, the app has a defect until a person
 |-----------------|-------|
 | Laptop bag      | ₹1000 |
 | Wireless mouse  | ₹500  |
+| USB cable       | ₹200  |
 
 ## Coupon codes
 
@@ -38,3 +39,7 @@ If the app and this document disagree, the app has a defect until a person
 | Laptop bag                  | FLAT100   | ₹1000    | ₹100     | ₹900  |
 | Laptop bag + Wireless mouse | SAVE10    | ₹1500    | ₹150     | ₹1350 |
 | Laptop bag                  | EXPIRED20 | ₹1000    | ₹0       | ₹1000 |
+| USB cable                   | SAVE10    | ₹200     | ₹0       | ₹200 (rejected: minimum ₹500) |
+| Laptop bag                  | HELLO     | ₹1000    | ₹0       | ₹1000 (rejected: not valid) |
+| Laptop bag, SAVE10, then FLAT100 | FLAT100 | ₹1000 | ₹100 | ₹900 (FLAT100 replaces SAVE10) |
+| Laptop bag, SAVE10, then add Wireless mouse | SAVE10 | ₹1500 | ₹150 | ₹1350 |

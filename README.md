@@ -2,13 +2,33 @@
 
 The sample project for the Indian QA Club meetup on 12 Dec 2026:
 
+
 - **AI-Native Test Architecture** (QTP Sudhakar): agents do the work;
   engineers own the rules and the verdict.
 - **Virtual QA Team** (Swaroop Nadella): every QA engineer becomes a lead;
   agents are the engineers.
 
-One small shop (IQC Shop), one coupon feature, four Playwright tests, and everything an AI
-agent needs to work on it safely.
+One small shop (IQC Shop), one coupon feature with seven rules, eight Playwright tests,
+and everything an AI agent needs to work on it safely. One defect is planted on purpose.
+
+```mermaid
+flowchart TB
+    subgraph Repo["Repository: the agent's context"]
+        D["docs/features<br/>rules + expected values"]
+        R["AGENTS.md<br/>the rulebook"]
+        S["skills<br/>procedures"]
+        T["tests<br/>the verification"]
+    end
+    L(["QA lead<br/>owns rules and decisions"])
+    DE["test-designer"] -->|specs/ plan| G{"approval gate"}
+    L -->|"Status: approved"| G
+    G --> EX["test-executor"] -->|results/| TR["defect-triage"] -->|bugs/ draft| BJ["bug-judge"] -->|verdict| L
+    H["hooks + pre-commit<br/>block weakened assertions,<br/>hard waits, XPath, skips"] -.guards.-> T
+    Repo -.read by.-> DE & EX & TR & BJ
+```
+
+Try it without installing anything: open the repository in **GitHub Codespaces** or a
+**Dev Container** (`.devcontainer/`). Node.js, Chromium and Claude Code are set up for you.
 
 ## Prerequisites
 
@@ -31,13 +51,28 @@ The team agents and skills would need adapting.
 ## Set up
 
 ```bash
-npm install
+npm install            # also turns on the commit-time rule check (.githooks/)
 npx playwright install chromium
-npm test
+npm test               # the demo file: 3 passed, 1 failed
+npm run test:all       # every rule: 6 passed, 2 failed
 ```
 
 The tests start the shop for you. To look at it yourself: `npm start`, then open
 http://localhost:3000.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | The demo tests (`tests/checkout-coupon.spec.ts`) |
+| `npm run test:all` | Every coupon rule, both spec files |
+| `npm run coverage` | Which rule in `docs/features/coupons.md` each test covers |
+| `npm run gate:plan` | Is every plan in `specs/` approved? Exit 1 if not |
+| `npm run heals` | Every agent change to `tests/`: allowed and blocked |
+| `npm run scan` | The commit-time rule check, by hand |
+| `npm run demo:reset` | Undo everything a demo changed |
+| `npm run save-backup -- <folder>` | Copy the agents' real outputs to a folder outside the repo |
+| `npm run typecheck` | TypeScript check |
 
 ## What is in the repository
 
@@ -45,39 +80,42 @@ http://localhost:3000.
 |------|------------|------------|
 | `docs/features/coupons.md` | Business rules and expected values | Context |
 | `AGENTS.md`, `tests/AGENTS.md` | Rules every agent reads; the **Never** section | Instructions |
-| `CLAUDE.md` | Points Claude Code at AGENTS.md | Instructions |
+| `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/` | Point Claude Code, Copilot and Cursor at AGENTS.md | Instructions |
 | `.claude/skills/` | `design-test-cases`, `debug-failing-test`, `write-bug-report` | Skills |
-| `.claude/agents/playwright-test-*.md` | Playwright planner, generator, healer (`npx playwright init-agents --loop=claude`) | Tools |
-| `.mcp.json` | Playwright test MCP server for those agents | Tools |
-| `tests/` | Specs, page object, fixture | Verification |
+| `.claude/agents/playwright-test-*.md`, `.mcp.json` | Playwright planner, generator, healer and their browser server (`npx playwright init-agents --loop=claude`) | Tools |
+| `tests/` | Specs tagged with the rule they cover, page object, fixture | Verification |
 | `.claude/agents/test-designer.md` etc. | The virtual QA team: designer, executor, triage, bug judge | Team |
-| `.claude/hooks/guard-tests.mjs`, `.claude/settings.json` | Blocks edits that add hard waits, XPath or skips, or change an assertion; pre-approves safe commands | Enforcement |
 | `handoffs/` | Contracts the QA lead gives each agent | Team |
 | `specs/`, `results/`, `bugs/` | Where the agents put their work | Team |
+| `.claude/hooks/`, `.githooks/`, `scripts/` | Rule enforcement, the approval gate, the heal log | Enforcement |
 | `prompts/` | The prompts used in each live demo | |
+| `exercises/` | Six exercises to try after the talks | |
 
 ## Talk 1: AI-native test architecture
 
-Run `npm test`, then give an agent `prompts/talk1-ai-native-demo.md`.
-Watch what it changes, and what it refuses to change.
+Run `npm test`, then follow `prompts/talk1-ai-native-demo.md`. Watch what the agent
+changes, and what it is not allowed to change.
+
+The branch **`demo/ui-change`** renames the shop's "Apply coupon" button to "Apply". The
+healer may fix that locator; the SAVE10 test must still fail for the real reason.
 
 ## Talk 2: Virtual QA team
 
 You are the QA lead. Follow `prompts/talk2-virtual-team-demo.md`:
 test designer → (you approve) → test executor → defect triage → bug judge → (you decide).
 
-## Reset after a demo
-
-```bash
-git checkout -- . && git clean -fd specs results bugs
-```
-
 ## Rules the machine enforces
 
-`AGENTS.md` tells agents the rules. `.claude/hooks/guard-tests.mjs` enforces the most
-important ones in Claude Code: an edit under `tests/` is blocked before it is written
-if it adds `waitForTimeout`, an XPath locator, `test.skip` or `test.fixme`, or changes
-or removes an `expect(...)` line. Locator fixes go through.
+`AGENTS.md` tells agents the rules. These enforce the most important ones:
+
+| Where | When | What it blocks |
+|---|---|---|
+| `.claude/hooks/guard-tests.mjs` | Before Claude Code writes a file in `tests/` | A changed or removed `expect(...)`, `waitForTimeout`, XPath, `test.skip`, `test.fixme` |
+| `.githooks/pre-commit` → `scripts/scan-tests.mjs` | Before any commit, from any tool or person | The same rules |
+| `.claude/hooks/gate-approval.mjs` | Before Claude Code runs the tests | Test runs while a plan in `specs/` is waiting for approval |
+
+Locator fixes go through. Every change and every blocked attempt is logged:
+`npm run heals`. "Allowed by the rules" still means the QA lead reviews it.
 
 ## Run it in CI
 
@@ -85,10 +123,11 @@ or removes an `expect(...)` line. Locator fixes go through.
 workflow) and uploads the report and traces. It is expected to end with one failure:
 the planted defect.
 
-## Credits
+## Contributing and credits
 
-Several ideas come from other open-source projects. See [CREDITS.md](CREDITS.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Several ideas come from other open-source
+projects: [CREDITS.md](CREDITS.md).
 
 ## Licence
 
-Free to use for learning. Indian QA Club · indianqaclub.com
+[MIT](LICENSE). Indian QA Club · indianqaclub.com
