@@ -1,4 +1,4 @@
-# IQC Coupon Checkout: a sample AI-native test repository
+# IQC Agentic QA Team: a sample AI-native test repository
 
 The sample project for the Indian QA Club meetup on 12 Dec 2026:
 
@@ -7,7 +7,7 @@ The sample project for the Indian QA Club meetup on 12 Dec 2026:
 - **Virtual QA Team** (Swaroop Nadella): every QA engineer becomes a lead;
   agents are the engineers.
 
-One small shop, one coupon feature, four Playwright tests, and everything an AI
+One small shop (IQC Shop), one coupon feature, four Playwright tests, and everything an AI
 agent needs to work on it safely.
 
 ## Prerequisites
