@@ -1,15 +1,15 @@
-# IQC Agentic QA Team: a sample AI-native test repository
+# IQC Agentic QA Team: a virtual QA team on an AI-native repository
 
-The sample project for the Indian QA Club meetup on 12 Dec 2026:
+The sample for **Virtual QA Team** (Swaroop Nadella) at the Indian QA Club meetup,
+12 Dec 2026: *every QA engineer becomes a lead; agents are the engineers.*
 
+It builds on the architecture from the previous talk, **AI-Native Test Architecture**
+(QTP Sudhakar): [IQC-AI-Native-Architecture](https://github.com/qtpsudhakar/IQC-AI-Native-Architecture).
+The shop, the rules, the skills and the enforcement are the same. This repository adds the
+team: four role agents, handoff contracts, an approval gate and a bug judge.
 
-- **AI-Native Test Architecture** (QTP Sudhakar): agents do the work;
-  engineers own the rules and the verdict.
-- **Virtual QA Team** (Swaroop Nadella): every QA engineer becomes a lead;
-  agents are the engineers.
-
-One small shop (IQC Shop), one coupon feature with seven rules, eight Playwright tests,
-and everything an AI agent needs to work on it safely. One defect is planted on purpose.
+One small shop (IQC Shop), one coupon feature with seven rules, eight Playwright tests.
+One defect is planted on purpose, for the team to find.
 
 ```mermaid
 flowchart TB
@@ -88,21 +88,25 @@ http://localhost:3000.
 | `handoffs/` | Contracts the QA lead gives each agent | Team |
 | `specs/`, `results/`, `bugs/` | Where the agents put their work | Team |
 | `.claude/hooks/`, `.githooks/`, `scripts/` | Rule enforcement, the approval gate, the heal log | Enforcement |
-| `prompts/` | The prompts used in each live demo | |
-| `exercises/` | Six exercises to try after the talks | |
+| `prompts/` | The prompts for the live demo | |
+| `exercises/` | Six team exercises to try after the talk | |
 
-## Talk 1: AI-native test architecture
+## The demo: you are the QA lead
 
-Run `npm test`, then follow `prompts/talk1-ai-native-demo.md`. Watch what the agent
-changes, and what it is not allowed to change.
-
-The branch **`demo/ui-change`** renames the shop's "Apply coupon" button to "Apply". The
-healer may fix that locator; the SAVE10 test must still fail for the real reason.
-
-## Talk 2: Virtual QA team
-
-You are the QA lead. Follow `prompts/talk2-virtual-team-demo.md`:
+Follow `prompts/talk2-virtual-team-demo.md`:
 test designer → (you approve) → test executor → defect triage → bug judge → (you decide).
+
+| Agent | Job | Hands over |
+|---|---|---|
+| `test-designer` | Turns the rules into a test plan with a coverage table | `specs/<feature>.md`, "Status: waiting for approval" |
+| **You, the QA lead** | Review the plan; set its last line to "Status: approved" | The approval gate opens |
+| `test-executor` | Runs the approved tests, records evidence (no Edit tool) | `results/run-<task_id>.md` |
+| `defect-triage` | Classifies each failure: flaky, test defect, product defect | `bugs/draft-*.md` |
+| `bug-judge` | Tries to disprove each bug draft: rule, reproduction, other causes | A verdict in each draft |
+| **You, the QA lead** | Decide severity; file the bug, or not | |
+
+The architecture demos (the Playwright healer, the `demo/ui-change` branch) are in
+[IQC-AI-Native-Architecture](https://github.com/qtpsudhakar/IQC-AI-Native-Architecture).
 
 ## Rules the machine enforces
 

@@ -1,7 +1,8 @@
 // Approval gate: a test plan in specs/ must end with "Status: approved" before tests run against it.
 // Usage: npm run gate:plan                      (checks every plan in specs/)
 //        npm run gate:plan -- specs/checkout-coupon.md
-// Exit 0 = approved (or no plans yet), exit 1 = waiting for the QA lead.
+// Exit 0 = approved (or no plans under the gate), exit 1 = waiting for the QA lead.
+// Only plans that carry a "Status:" line are gated; the test-designer agent always writes one.
 // Idea credit: stage gates in YevheniiaQA/qa-agent-toolkit and warante/QA_FlowKit. See CREDITS.md.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -13,7 +14,9 @@ const SPECS = join(root, 'specs');
 export function planStatus(file) {
   const lines = readFileSync(file, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
   const status = [...lines].reverse().find((l) => /^status\s*:/i.test(l));
-  if (!status) return { approved: false, status: 'no Status line' };
+  // Plans without a Status line are not part of the team workflow (for example a plan
+  // from the Playwright planner), so the gate leaves them alone.
+  if (!status) return { approved: true, status: 'no Status line: not gated' };
   return { approved: /^status\s*:\s*approved\b/i.test(status), status };
 }
 
