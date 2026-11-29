@@ -6,25 +6,25 @@ The sample for **Virtual QA Team** (Swaroop Nadella) at the Indian QA Club meetu
 It builds on the architecture from the previous talk, **AI-Native Test Architecture**
 (QTP Sudhakar): [IQC-AI-Native-Architecture](https://github.com/qtpsudhakar/IQC-AI-Native-Architecture).
 The shop, the rules, the skills and the enforcement are the same. This repository adds the
-team: four role agents, handoff contracts, an approval gate and a bug judge.
+team: an orchestrator, four role agents, handoff contracts, an approval gate and a bug judge.
+The **QA engineer** leads every agent and runs the team through the orchestrator.
 
 One small shop (IQC Shop), one coupon feature with seven rules, eight Playwright tests.
 One defect is planted on purpose, for the team to find.
 
 ```mermaid
 flowchart TB
-    subgraph Repo["Repository: the agent's context"]
-        D["docs/features<br/>rules + expected values"]
-        R["AGENTS.md<br/>the rulebook"]
-        S["skills<br/>procedures"]
-        T["tests<br/>the verification"]
-    end
-    L(["QA lead<br/>owns rules and decisions"])
-    DE["test-designer"] -->|specs/ plan| G{"approval gate"}
-    L -->|"Status: approved"| G
-    G --> EX["test-executor"] -->|results/| TR["defect-triage"] -->|bugs/ draft| BJ["bug-judge"] -->|verdict| L
-    H["hooks + pre-commit<br/>block weakened assertions,<br/>hard waits, XPath, skips"] -.guards.-> T
-    Repo -.read by.-> DE & EX & TR & BJ
+    QE(["QA engineer<br/>leads every agent, owns rules and decisions"])
+    O["qa-orchestrator<br/>assigns tasks, passes handoffs, keeps the log"]
+    QE -->|"/qa-orchestrator task"| O
+    O -->|design| DE["test-designer"] -->|specs/ plan| G{"approval gate"}
+    QE -->|"Status: approved"| G
+    G --> O
+    O -->|execute| EX["test-executor"] -->|results/| O
+    O -->|triage| TR["defect-triage"] -->|bugs/ draft| O
+    O -->|judge| BJ["bug-judge"] -->|verdict| O
+    O -->|decisions needed| QE
+    H["hooks + pre-commit<br/>block weakened assertions,<br/>hard waits, XPath, skips"] -.guards.-> T["tests/"]
 ```
 
 Try it without installing anything: open the repository in **GitHub Codespaces** or a
@@ -42,7 +42,8 @@ Try it without installing anything: open the repository in **GitHub Codespaces**
 
 The first time you open the folder in Claude Code:
 - approve the **Playwright MCP server** from `.mcp.json`, or the planner, generator and healer cannot drive the browser;
-- type `/agents` and check for seven agents: three Playwright agents, plus test-designer, test-executor, defect-triage and bug-judge.
+- type `/agents` and check for seven agents: three Playwright agents, plus test-designer, test-executor, defect-triage and bug-judge;
+- type `/qa-orchestrator` to check the orchestrator skill is available.
 
 Other tools: GitHub Copilot, Cursor and Codex read `AGENTS.md`. Regenerate the Playwright
 agents for them with `npx playwright init-agents --loop=vscode` (or `--loop=opencode`).
@@ -84,26 +85,38 @@ http://localhost:3000.
 | `.claude/skills/` | `design-test-cases`, `debug-failing-test`, `write-bug-report` | Skills |
 | `.claude/agents/playwright-test-*.md`, `.mcp.json` | Playwright planner, generator, healer and their browser server (`npx playwright init-agents --loop=claude`) | Tools |
 | `tests/` | Specs tagged with the rule they cover, page object, fixture | Verification |
+| `.claude/skills/qa-orchestrator/` | The orchestrator: assigns the team's tasks, stops at the QA engineer's decisions | Team |
 | `.claude/agents/test-designer.md` etc. | The virtual QA team: designer, executor, triage, bug judge | Team |
-| `handoffs/` | Contracts the QA lead gives each agent | Team |
+| `handoffs/` | Contracts the QA engineer gives each agent | Team |
 | `specs/`, `results/`, `bugs/` | Where the agents put their work | Team |
 | `.claude/hooks/`, `.githooks/`, `scripts/` | Rule enforcement, the approval gate, the heal log | Enforcement |
 | `prompts/` | The prompts for the live demo | |
 | `exercises/` | Six team exercises to try after the talk | |
 
-## The demo: you are the QA lead
+## The demo: you are the QA engineer, the lead
 
-Follow `prompts/talk2-virtual-team-demo.md`:
-test designer → (you approve) → test executor → defect triage → bug judge → (you decide).
+The short way, in Claude Code:
 
-| Agent | Job | Hands over |
+```
+/qa-orchestrator checkout-coupon-042
+```
+
+The orchestrator assigns each task and stops at your two decisions. The step-by-step way,
+assigning each agent yourself, is in `prompts/talk2-virtual-team-demo.md`.
+
+The orchestrator is a skill, not an agent, on purpose: in Claude Code a subagent cannot
+start other subagents, so the orchestrator runs in your own session and delegates to them.
+
+| Who | Job | Hands over |
 |---|---|---|
+| **You, the QA engineer** | Start the run: `/qa-orchestrator <task_id>` | The contracts in `handoffs/` |
+| `qa-orchestrator` (skill) | Assigns each task, passes the files on, keeps the log, stops for you | `results/orchestration-<task_id>.md` |
 | `test-designer` | Turns the rules into a test plan with a coverage table | `specs/<feature>.md`, "Status: waiting for approval" |
-| **You, the QA lead** | Review the plan; set its last line to "Status: approved" | The approval gate opens |
+| **You, the QA engineer** | Review the plan; set its last line to "Status: approved" | The approval gate opens |
 | `test-executor` | Runs the approved tests, records evidence (no Edit tool) | `results/run-<task_id>.md` |
 | `defect-triage` | Classifies each failure: flaky, test defect, product defect | `bugs/draft-*.md` |
 | `bug-judge` | Tries to disprove each bug draft: rule, reproduction, other causes | A verdict in each draft |
-| **You, the QA lead** | Decide severity; file the bug, or not | |
+| **You, the QA engineer** | Decide severity; file the bug, or not | |
 
 The architecture demos (the Playwright healer, the `demo/ui-change` branch) are in
 [IQC-AI-Native-Architecture](https://github.com/qtpsudhakar/IQC-AI-Native-Architecture).
@@ -119,7 +132,7 @@ The architecture demos (the Playwright healer, the `demo/ui-change` branch) are 
 | `.claude/hooks/gate-approval.mjs` | Before Claude Code runs the tests | Test runs while a plan in `specs/` is waiting for approval |
 
 Locator fixes go through. Every change and every blocked attempt is logged:
-`npm run heals`. "Allowed by the rules" still means the QA lead reviews it.
+`npm run heals`. "Allowed by the rules" still means the QA engineer reviews it.
 
 ## Run it in CI
 

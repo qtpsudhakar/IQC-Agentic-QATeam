@@ -36,5 +36,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const what = h.outcome === 'blocked' ? h.reasons.join(' ') : `${h.tool} (${h.linesChanged ?? '?'} lines)`;
     console.log(`${h.time.slice(0, 19).replace('T', ' ')}  ${h.outcome.toUpperCase().padEnd(7)}  ${h.file}  ${what}`);
   }
-  console.log('\n"Allowed" means the rules let it through. The QA lead still reviews every one: git diff tests/');
+  console.log('\n"Allowed" means the rules let it through. The QA engineer still reviews every one: git diff tests/');
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Claude Code PreToolUse hook on Bash: an agent may not run the tests while a plan in specs/
-// is still waiting for the QA lead's approval. Exit code 2 blocks the command.
+// is still waiting for the QA engineer's approval. Exit code 2 blocks the command.
 import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { waitingPlans } from '../../scripts/gate-plan.mjs';
@@ -16,8 +16,8 @@ const waiting = waitingPlans();
 if (waiting.length) {
   const names = waiting.map((p) => relative(process.cwd(), p.file).replace(/\\/g, '/')).join(', ');
   console.error(
-    `Blocked by .claude/hooks/gate-approval.mjs: ${names} is waiting for the QA lead's approval.\n` +
-    'Stop and tell the QA lead the plan is ready. Tests run only after the last line reads "Status: approved".'
+    `Blocked by .claude/hooks/gate-approval.mjs: ${names} is waiting for the QA engineer's approval.\n` +
+    'Stop and tell the QA engineer the plan is ready. Tests run only after the last line reads "Status: approved".'
   );
   process.exit(2);
 }

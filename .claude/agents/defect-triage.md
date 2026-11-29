@@ -18,4 +18,4 @@ Steps:
 
 Hand over by finishing with one line:
 - bug drafts written: `HANDOFF → bug-judge: <n> bug draft(s) in bugs/ to verify.`
-- no bug drafts: `HANDOFF → QA lead: <m> test defect(s), <f> flaky. Decision needed.`
+- no bug drafts: `HANDOFF → QA engineer: <m> test defect(s), <f> flaky. Decision needed.`

@@ -1,4 +1,4 @@
-# Handoff contract: what the QA lead gives an agent.
+# Handoff contract: what the QA engineer gives an agent.
 # Illustrative format used in this repository, not an industry standard.
 task_id: <feature>-<number>
 owner: <test-designer | test-executor | defect-triage>
