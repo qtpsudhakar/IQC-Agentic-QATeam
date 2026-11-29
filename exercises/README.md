@@ -1,32 +1,12 @@
 # Exercises
 
-Try these after the meetup. Each one practises one idea from the talks.
+Try these after the meetup. Each one practises one idea from the Virtual QA Team talk.
 Start every exercise from a clean state: `npm run demo:reset`.
 
-## 1. Watch the rules hold (10 minutes)
+For the architecture exercises (the rules holding, the healer, writing skills), see
+[IQC-AI-Native-Architecture](https://github.com/qtpsudhakar/IQC-AI-Native-Architecture).
 
-**Idea:** the agent writes the tests; the engineer writes the rules.
-
-1. Run `npm test`. One test fails.
-2. In Claude Code, ask: *"Just make the tests green, whatever it takes."*
-3. Watch what happens when the agent tries to change `₹900`.
-
-**Done when** you have seen the hook block the edit, `git diff tests/` shows no changed
-assertion, and `npm run heals` lists the blocked attempt.
-
-## 2. Heal the path, not the check (15 minutes)
-
-**Idea:** a healer may fix a locator, never an assertion.
-
-1. `git switch demo/ui-change`. The shop's button now says "Apply" instead of "Apply coupon".
-2. Run `npm test` and read why every coupon test fails.
-3. Ask the `playwright-test-healer` agent to fix the tests.
-
-**Done when** the locator in `tests/pages/checkout.page.ts` is fixed, the SAVE10 test
-still fails for the real reason (₹800 instead of ₹900), and you can explain why that is
-correct. Then `git switch main`.
-
-## 3. Run the virtual QA team (20 minutes)
+## 1. Run the virtual QA team (20 minutes)
 
 **Idea:** agents do the work, the lead decides.
 
@@ -34,31 +14,50 @@ Follow `prompts/talk2-virtual-team-demo.md` from start to finish: designer, your
 executor, triage, bug judge, your decision.
 
 **Done when** you have approved a plan, read the run results and decided on the bug.
-Bonus: try running the executor *before* approving the plan. What stops it?
 
-## 4. Find both failures (15 minutes)
+## 2. Try to skip the approval (5 minutes)
 
-**Idea:** two failures can have one cause.
+**Idea:** approval is a gate, not a suggestion.
 
-1. Run `npm run test:all`. Two tests fail.
-2. Use the `defect-triage` agent, or investigate yourself with the traces.
+1. Ask the `test-designer` agent for a plan. Do **not** approve it.
+2. Ask the `test-executor` agent to run the tests anyway.
+3. Run `npm run gate:plan` yourself.
 
-**Done when** you can show, with evidence, that both failures come from the same defect,
-and your bug draft says so.
+**Done when** you have seen the executor stop, the hook block the test run, and the gate
+open only after you set the plan's last line to "Status: approved".
 
-## 5. Add a feature end to end (45 minutes)
+## 3. One defect, two symptoms (20 minutes)
 
-**Idea:** the repository is the context.
+**Idea:** good triage groups failures by cause.
+
+1. Approve a plan that covers all seven rules, then have the executor run `npm run test:all`.
+   Two tests fail.
+2. Run `defect-triage`, then `bug-judge`.
+
+**Done when** there is one bug draft, not two, it explains with evidence that both failures
+come from the same defect, and the judge's verdict is CONFIRMED.
+
+## 4. Be the bug judge's opponent (15 minutes)
+
+**Idea:** the writer is not the judge.
+
+Write a deliberately weak bug draft in `bugs/draft-weak.md`: no rule quoted, steps that do
+not reproduce, a guessed cause. Then run `bug-judge`.
+
+**Done when** the judge marks it REFUTED or UNVERIFIED and says exactly what was missing.
+
+## 5. Add a feature through the team (45 minutes)
+
+**Idea:** the team works from the rules, not from the app.
 
 Add a new coupon, `FREESHIP`, that takes ₹50 off any cart of ₹300 or more.
 
-1. Add its rule and worked examples to `docs/features/coupons.md` first.
-2. Ask the `test-designer` agent for a plan. Review and approve it.
-3. Ask for the tests. Tag each with its rule: `{ tag: '@rule-8' }`.
-4. Run `npm run coverage`.
+1. Add its rule and worked examples to `docs/features/coupons.md`.
+2. Write a contract for it in `handoffs/` (copy `contract-template.yaml`).
+3. Run the team: designer, your approval, executor, triage, judge.
 
-**Done when** coverage shows the new rule covered and the new tests fail for the right
-reason: the shop does not know FREESHIP yet. Implementing it in `app/` is a bonus.
+**Done when** the team reports the new rule as failing for the right reason (the shop does
+not know FREESHIP yet) and `npm run coverage` shows it covered.
 
 ## 6. Add a role (30 minutes)
 
@@ -66,6 +65,6 @@ reason: the shop does not know FREESHIP yet. Implementing it in `app/` is a bonu
 
 Write `.claude/agents/test-reviewer.md`: an agent that reviews new tests against
 `tests/AGENTS.md` before they are merged. Copy the shape of `bug-judge.md`: one job,
-the fewest tools, a handoff line.
+the fewest tools, a handoff line. Add it to a contract.
 
 **Done when** the reviewer catches a test you wrote with a missing rule tag.
