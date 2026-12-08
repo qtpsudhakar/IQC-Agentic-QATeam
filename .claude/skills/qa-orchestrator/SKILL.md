@@ -42,7 +42,7 @@ Start the log `results/orchestration-<task_id>.md` and append one line per step:
    - any test defect or flaky test triage described;
    - the decisions needed: severity, file or not, what to test next.
 
-## Rules
+## How to run the team
 - One task per agent at a time. Give each agent its contract section and the files it
   needs, nothing more.
 - If an agent's handoff line names a different next owner than this flow, follow the

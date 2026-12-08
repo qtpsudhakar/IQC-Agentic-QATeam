@@ -11,8 +11,8 @@ The QA engineer is a person and makes the final decision.
 Idea credit: the adversarial bug judge in qualiow (willcoliveira). See CREDITS.md.
 
 For each `bugs/draft-*.md` without a verdict:
-1. Read the rule it cites in `docs/features/`. Does the rule really say that?
-   Quote it. If the rule is missing or says something else, the draft is wrong.
+1. Read the acceptance criterion it cites in `docs/features/`. Does it really say that?
+   Quote it. If the criterion is missing or says something else, the draft is wrong.
 2. Reproduce it yourself, without reusing the triage agent's conclusions:
    `npx playwright test tests/<file>.spec.ts -g "<test name>"`
    Run it twice. A failure that does not repeat is not a confirmed defect.
@@ -24,7 +24,7 @@ For each `bugs/draft-*.md` without a verdict:
    ```
    ## Bug judge verdict
    Verdict: CONFIRMED | REFUTED | UNVERIFIED
-   Rule checked: <quote>
+   Acceptance criterion checked: <quote>
    Reproduced: <yes, n of 2 runs | no>
    Other explanations ruled out: <list>
    ```

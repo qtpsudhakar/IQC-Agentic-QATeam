@@ -8,7 +8,7 @@ design:
   allowed_tools: [Read, Grep, Glob, Write]
   expected_artifacts: [specs/checkout-coupon.md]
   acceptance_criteria:
-    - every rule in docs/features/coupons.md has a scenario
+    - every acceptance criterion (AC-1 to AC-7) in docs/features/coupons.md has a scenario
     - expected values copied from the docs, not from the app
   max_attempts: 1
   requires_human_approval_for: [the plan itself]
@@ -47,7 +47,7 @@ judge:
   allowed_tools: [Read, Bash, Write]
   expected_artifacts: [a "Bug judge verdict" section in each draft]
   acceptance_criteria:
-    - each draft has a verdict with the rule quoted
+    - each draft has a verdict with the acceptance criterion quoted
     - reproduced twice, or marked UNVERIFIED
   max_attempts: 1
   requires_human_approval_for: [filing_a_bug, severity]

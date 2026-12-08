@@ -31,7 +31,7 @@ Expected: 3 passed, 1 failed (SAVE10). Handoff goes to defect-triage.
 ## 4. Judge (bug-judge)
 > Use the bug-judge agent with the `judge` contract in handoffs/checkout-coupon-042.yaml.
 
-Expected: Verdict CONFIRMED, rule 2 quoted, reproduced 2 of 2.
+Expected: Verdict CONFIRMED, AC-2 quoted, reproduced 2 of 2.
 
 Lead checkpoint: open `bugs/draft-*.md` with the verdict. Decide severity. File it, or not.
 

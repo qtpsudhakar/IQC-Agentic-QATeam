@@ -3,7 +3,7 @@
 Try these after the meetup. Each one practises one idea from the Virtual QA Team talk.
 Start every exercise from a clean state: `npm run demo:reset`.
 
-For the architecture exercises (the rules holding, the healer, writing skills), see
+For the architecture exercises (the spec holding, the healer, writing skills), see
 [IQC-AI-Native-Architecture](https://github.com/qtpsudhakar/IQC-AI-Native-Architecture).
 
 ## 1. Run the virtual QA team (20 minutes)
@@ -32,7 +32,7 @@ open only after you set the plan's last line to "Status: approved".
 
 **Idea:** good triage groups failures by cause.
 
-1. Approve a plan that covers all seven rules, then have the executor run `npm run test:all`.
+1. Approve a plan that covers all seven acceptance criteria, then have the executor run `npm run test:all`.
    Two tests fail.
 2. Run `defect-triage`, then `bug-judge`.
 
@@ -43,22 +43,22 @@ come from the same defect, and the judge's verdict is CONFIRMED.
 
 **Idea:** the writer is not the judge.
 
-Write a deliberately weak bug draft in `bugs/draft-weak.md`: no rule quoted, steps that do
+Write a deliberately weak bug draft in `bugs/draft-weak.md`: no acceptance criterion quoted, steps that do
 not reproduce, a guessed cause. Then run `bug-judge`.
 
 **Done when** the judge marks it REFUTED or UNVERIFIED and says exactly what was missing.
 
 ## 5. Add a feature through the team (45 minutes)
 
-**Idea:** the team works from the rules, not from the app.
+**Idea:** the team works from the spec, not from the app.
 
 Add a new coupon, `FREESHIP`, that takes ₹50 off any cart of ₹300 or more.
 
-1. Add its rule and worked examples to `docs/features/coupons.md`.
+1. Add its acceptance criterion and worked examples to `docs/features/coupons.md`.
 2. Write a contract for it in `handoffs/` (copy `contract-template.yaml`).
 3. Run the team: designer, your approval, executor, triage, judge.
 
-**Done when** the team reports the new rule as failing for the right reason (the shop does
+**Done when** the team reports the new criterion as failing for the right reason (the shop does
 not know FREESHIP yet) and `npm run coverage` shows it covered.
 
 ## 6. Add a role (30 minutes)
@@ -69,4 +69,4 @@ Write `.claude/agents/test-reviewer.md`: an agent that reviews new tests against
 `tests/AGENTS.md` before they are merged. Copy the shape of `bug-judge.md`: one job,
 the fewest tools, a handoff line. Add it to a contract.
 
-**Done when** the reviewer catches a test you wrote with a missing rule tag.
+**Done when** the reviewer catches a test you wrote with a missing AC tag.
